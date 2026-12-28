@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+  <uses-permission android:name="android.permission.READ_MEDIA_AUDIO"/>
+  <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32"/>
+  <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"/>
+  <uses-permission android:name="android.permission.WAKE_LOCK"/>
+  <!-- only for the optional cover-art lookup he has to switch on himself -->
+  <uses-permission android:name="android.permission.INTERNET"/>
+  <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>
+  <!-- the sleep timer is an alarm, because a Handler does not survive Doze or a killed process -->
+  <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
+
+  <application
+      android:name=".App"
+      android:allowBackup="true"
+      android:icon="@mipmap/ic_launcher"
+      android:roundIcon="@mipmap/ic_launcher"
+      android:label="@string/app_name"
+      android:supportsRtl="true"
+      android:theme="@style/AppTheme">
+
+    <activity
+        android:name=".MainActivity"
+        android:exported="true"
+        android:configChanges="layoutDirection|screenSize|smallestScreenSize|orientation"
+        android:windowSoftInputMode="adjustResize">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+      </intent-filter>
+    </activity>
+
+    <activity
+        android:name=".NowActivity"
+        android:exported="false"
+        android:launchMode="singleTop"
+        android:configChanges="layoutDirection|screenSize|smallestScreenSize|orientation"/>
+
+    <service
+        android:name=".PlaybackService"
+        android:exported="false"
+        android:foregroundServiceType="mediaPlayback"/>
+
+    <receiver android:name=".Widget" android:exported="true">
+      <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+        <action android:name="com.mostafa.music.WIDGET_TOGGLE"/>
+        <action android:name="com.mostafa.music.WIDGET_NEXT"/>
+        <action android:name="com.mostafa.music.WIDGET_PREV"/>
+        <action android:name="com.mostafa.music.WIDGET_LIKE"/>
+        <action android:name="com.mostafa.music.WIDGET_QUEUE"/>
+        <action android:name="com.mostafa.music.WIDGET_PLAYLIST"/>
+      </intent-filter>
+      <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info_4x1"/>
+    </receiver>
+
+    <receiver android:name=".SleepReceiver" android:exported="false"/>
+
+    <receiver android:name=".Widget2" android:exported="true">
+      <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+        <action android:name="com.mostafa.music.WIDGET_TOGGLE"/>
+        <action android:name="com.mostafa.music.WIDGET_NEXT"/>
+        <action android:name="com.mostafa.music.WIDGET_PREV"/>
+        <action android:name="com.mostafa.music.WIDGET_LIKE"/>
+        <action android:name="com.mostafa.music.WIDGET_QUEUE"/>
+        <action android:name="com.mostafa.music.WIDGET_PLAYLIST"/>
+      </intent-filter>
+      <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info_4x2"/>
+    </receiver>
+  </application>
+</manifest>
